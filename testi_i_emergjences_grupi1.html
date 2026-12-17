@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0755a5">
+<title>Testi i Emergjencës – Kosova</title>
+<style>
+:root{--blue:#0755a5;--deep:#062c59;--sky:#eaf4ff;--green:#16834a;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(145deg,#062c59,#0874c9);color:#142238;min-height:100vh}
+header{color:white;text-align:center;padding:24px 16px 18px}
+.emblem{width:64px;height:64px;border:3px solid white;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:34px;font-weight:bold}
+h1{font-size:clamp(23px,5vw,34px);margin:8px 0}header p{margin:6px 0;color:#e5f2ff}
+main{max-width:760px;margin:0 auto;padding:0 14px 28px}
+.panel{background:white;border-radius:18px;padding:20px;margin:12px 0;box-shadow:0 10px 30px #001c3d55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select,button{font-size:16px;border-radius:10px;padding:12px;border:1px solid #b9cde2}
+button{background:var(--blue);color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:9px;background:#dce9f7;border-radius:20px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0;background:#1684d8;transition:width .2s}
+.meta{color:#53677d;font-size:14px}
+.question{font-size:20px;line-height:1.45;font-weight:bold;margin:16px 0}
+.option{display:flex;gap:12px;align-items:flex-start;border:1px solid #cbd9e8;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer}
+.option:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.option input{margin-top:4px;accent-color:var(--blue);transform:scale(1.15)}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;display:none;line-height:1.45}
+.good{background:#e8f7ee;color:#126338}.bad{background:#fff0ee;color:#8e2119}
+footer{text-align:center;color:#e5f2ff;font-size:13px;padding:12px 18px 26px}
+.small{font-size:13px;color:#66798c}.result{font-size:22px;font-weight:bold;color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+ <div class="emblem">✚</div>
+ <h1>TESTI I EMERGJENCËS</h1>
+ <p>Trajnim dhe vetëvlerësim në mjekësinë emergjente</p>
+ <p><strong>112 – Numri i emergjencës</strong></p>
+</header>
+<main>
+ <section class="panel">
+  <div class="row"><strong>Zgjidh grupin e testit</strong>
+   <select id="group"><option value="0">Testi 1 – Pyetjet e verifikuara</option></select>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="row meta"><span id="counter">Pyetja 1 nga 5</span><span id="score">Pikët: 0</span></div>
+ </section>
+ <section class="panel" id="quiz">
+  <div class="meta" id="category">Mjekësi emergjente</div>
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="row" style="margin-top:18px"><button id="check">Kontrollo përgjigjen</button><button id="next" disabled>Pyetja tjetër →</button></div>
+ </section>
+ <section class="panel" id="finish" hidden>
+  <div class="result">Testi përfundoi!</div><p id="finalscore"></p>
+  <button onclick="restart()">Rifillo testin</button>
+ </section>
+ <section class="panel">
+  <strong>Autori</strong>
+  <p>DNP MIK Sabedin Sherifi – Specialist për emergjencë dhe kujdes intensiv – Mësimdhënës i infermierisë</p>
+  <p class="small">Ky është versioni fillestar me pyetje të transkriptuara dhe të verifikuara nga faqet e materialit burimor që janë kontrolluar. Përmbajtja e plotë me 661 pyetje do të shtohet pas verifikimit të të gjitha faqeve dhe çelësit të përgjigjeve.</p>
+ </section>
+</main>
+<footer>© Testi i Emergjencës – Material edukativ</footer>
+<script>
+const questions=[
+{q:"Te inflamacioni i fshikëzës së tëmthit, ku përhapen shpesh dhimbjet?",o:["Në krahun e djathtë","Në shpatullën e djathtë","Në qafë","Në këmbën e djathtë"],a:1,e:"Dhimbja nga fshikëza e tëmthit mund të përhapet drejt shpatullës së djathtë."},
+{q:"Çfarë nënkupton sepsisi sipas formulimit të materialit burimor?",o:["Përhapje lokale e baktereve pa depërtim në qarkullim","Inflamacion i enëve limfatike me vija të kuqe në lëkurë","Përhapje e përgjithshme e baktereve me kapërcim të barrierës limfo-gjakore","Infeksion viral me temperaturë të ulët"],a:2,e:"Kjo është alternativa e shënuar në çelësin e përgjigjeve të materialit burimor."},
+{q:"Sa duhet të jetë së paku presioni i perfuzionit cerebral (CPP), në mmHg, sipas materialit burimor?",o:["30 mmHg","70 mmHg","100 mmHg","120 mmHg"],a:1,e:"Në çelësin e përgjigjeve të materialit burimor është shënuar 70 mmHg."},
+{q:"Cila strukturë nuk bën pjesë në ndarjet e hapësirës intrakraniale sipas materialit burimor?",o:["Substanca e trurit","Enët e gjakut","Hapësirat e likuorit","Falx cerebri"],a:3,e:"Në çelësin e materialit burimor, Falx cerebri është alternativa e shënuar."},
+{q:"Cila është forma e rekomanduar e ventilimit para-spitalor për pacientët me traumë kranio-cerebrale sipas materialit burimor?",o:["Hiperventilim i theksuar","Normoventilim","Hipoventilim i theksuar","Hipoventilim i moderuar për stimulimin e qendrës respiratore"],a:1,e:"Çelësi i përgjigjeve të materialit burimor shënon normoventilimin."}
+];
+let index=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ locked=false;$("feedback").style.display="none";$("next").disabled=true;$("check").disabled=false;
+ const q=questions[index];$("question").textContent=q.q;$("options").innerHTML="";
+ q.o.forEach((v,i)=>{const label=document.createElement("label");label.className="option";label.innerHTML=`<input type="radio" name="answer" value="${i}"><span><b>${"ABCD"[i]}.</b> ${v}</span>`;$("options").appendChild(label)});
+ $("counter").textContent=`Pyetja ${index+1} nga ${questions.length}`;$("score").textContent=`Pikët: ${score}`;$("bar").style.width=`${index/questions.length*100}%`;
+}
+$("check").onclick=()=>{if(locked)return;const chosen=document.querySelector('input[name="answer"]:checked');if(!chosen){alert("Zgjidh një përgjigje.");return}locked=true;const q=questions[index],ok=Number(chosen.value)===q.a;if(ok)score++;document.querySelectorAll('input[name="answer"]').forEach(x=>x.disabled=true);$("feedback").textContent=(ok?"Saktë! ":"Përgjigjja e saktë është "+ "ABCD"[q.a]+". ")+q.e;$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").style.display="block";$("score").textContent=`Pikët: ${score}`;$("check").disabled=true;$("next").disabled=false};
+$("next").onclick=()=>{if(index<questions.length-1){index++;render()}else{$("quiz").hidden=true;$("finish").hidden=false;$("bar").style.width="100%";$("finalscore").textContent=`Rezultati: ${score} nga ${questions.length} (${Math.round(score/questions.length*100)}%).`}};
+function restart(){index=0;score=0;$("quiz").hidden=false;$("finish").hidden=true;render()}
+render();
+</script>
+</body></html>
